@@ -189,4 +189,8 @@ SDK의 3대 핵심 기능을 비개발자나 평가자도 직관적으로 검증
 | **특징 추출 (Extract)**      | `b-1.jpg` / `b-2.jpg`  | **103.7 / 166.9 ms** | 2,560-byte 특징 벡터 정상 추출 (고해상도 2190×2919 포함)                   |
 | **1:1 유사도 비교 (Compare)** | `b-1.jpg` vs `b-2.jpg` |    **< 0.01 ms**     | 유사도 **0.8063 (80.6%)** — 동일 인물 판정 *(Threshold 0.60)*         |
 
-- **정확도 평가 도구**: `FAR_FRR_Tool`을 통해 오인식률(FAR)과 오거부율(FRR) 기반 임계값(Threshold) 정량 검증 가능 구조 보유.
+### 정확도 평가 도구 (`FAR_FRR_Tool`) 실측 검증
+- **MFC 멀티스레드 기반 대량 정량 평가 도구**: Gallery / Probe 이미지셋에 대해 특징 추출(`Feature Extraction`)과 N×N 교차 검증(`Verify`)을 자동 수행하고, Threshold 구간별 **FAR(오인식률), FRR(오거부율), FMR, FNMR, FTE, FTA** 지표를 산출 및 Excel 리포트로 출력.
+- **실측 예시**: Gallery 20명 × Probe 20명 (총 400회 교차 비교, Threshold `0.30 ~ 0.90` 구간) — **총 소요 시간 5.38s**, 에러 0건, 동일 인물(`000000000009`) 유사도 **0.9641** 확인.
+
+![FAR_FRR_Tool 정확도 평가 실행 화면](./images/gui_far_frr.png)
